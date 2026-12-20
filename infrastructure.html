@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infrastructure work: Shaheer Mirza</title>
+  <meta name="description" content="Linux server administration by Shaheer Mirza: DNS, DHCP, HTTPS, firewalls, access control and backups on Debian 12, from the Server & System Management course at UCLL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__inner">
+      <a href="index.html" class="top__name">Shaheer Mirza</a>
+      <nav aria-label="Sections" class="glass top__pill">
+        <ul class="top__nav">
+          <li><a href="#company">Company</a></li>
+          <li><a href="#takeover">Takeover</a></li>
+          <li><a href="#lockdown">Lockdown</a></li>
+          <li><a href="index.html">Portfolio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro wrap">
+      <p class="prompt"><span>shaheer@leuven</span>:~$ cat infrastructure.md</p>
+      <p class="meta">Server &amp; System Management · UCLL</p>
+      <h1>Infrastructure work,<br /><span class="h1__accent">step by step.</span><span class="cursor" aria-hidden="true"></span></h1>
+      <p class="intro__lede">
+        Two graded assignments and one lab, each on a Debian 12 server running in Docker and set up
+        by hand from the command line. These diagrams show what I built, how the traffic moves
+        through it, and how I found and fixed the faults along the way.
+      </p>
+    </section>
+
+    <!-- Case 1 -->
+    <section id="company" class="block wrap case">
+      <p class="meta case__kicker">Assignment 2 · Graded</p>
+      <h2 class="block__title">Bringing a small company online</h2>
+      <p class="case__lede">
+        A fictional company needed addresses for its office, names for its servers and an HTTPS website.
+        I set it all up on one server. Every external test in the final evidence report passed.
+      </p>
+
+      <h3 class="fig__title">What runs where</h3>
+      <div class="stack">
+        <div class="stack__layer">
+          <span class="stack__label">Host</span>
+          <span>macOS laptop · Docker Desktop · Docker Compose</span>
+        </div>
+        <div class="stack__layer">
+          <span class="stack__label">Network</span>
+          <span>Its own Docker network: a private <strong>/24 office subnet</strong> with a fixed server address</span>
+        </div>
+        <div class="stack__layer stack__layer--server">
+          <span class="stack__label">Server</span>
+          <div class="stack__server">
+            <span class="stack__os">Debian 12 · capped at 0.75 CPU / 256 MiB</span>
+            <ul class="stack__svc">
+              <li><strong>BIND9</strong>DNS</li>
+              <li><strong>ISC DHCP</strong>Addresses</li>
+              <li><strong>Apache 2.4</strong>HTTPS website</li>
+              <li><strong>UFW</strong>Firewall</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="fig__title">How an office laptop reaches the website</h3>
+      <ol class="flow">
+        <li class="flow__node">
+          <span class="flow__step">1</span>
+          <h4>Gets an address</h4>
+          <p>ISC DHCP leases an address in the office /24, and hands out the domain name and the DNS server.</p>
+          <span class="chip">UDP 67</span>
+        </li>
+        <li class="flow__node">
+          <span class="flow__step">2</span>
+          <h4>Looks up the name</h4>
+          <p>BIND9 answers authoritatively: an A record for the site, a CNAME for its second name, PTR for reverse lookups.</p>
+          <span class="chip">TCP/UDP 53</span>
+        </li>
+        <li class="flow__node">
+          <span class="flow__step">3</span>
+          <h4>Asks over HTTP</h4>
+          <p>Apache's port 80 virtual host only answers with a permanent redirect to HTTPS.</p>
+          <span class="chip">TCP 80 · 301</span>
+        </li>
+        <li class="flow__node">
+          <span class="flow__step">4</span>
+          <h4>Gets the page over HTTPS</h4>
+          <p>mod_ssl serves both hostnames with one self-signed certificate that lists both names.</p>
+          <span class="chip">TCP 443 · TLS</span>
+        </li>
+      </ol>
+
+      <h3 class="fig__title">The firewall</h3>
+      <div class="fw">
+        <div class="fw__policy">
+          <span class="stack__label">Default</span>
+          <strong>Deny all incoming</strong>
+        </div>
+        <ul class="fw__rules">
+          <li><span class="chip chip--ok">Allow</span><code>53/tcp, 53/udp</code><span>DNS</span></li>
+          <li><span class="chip chip--ok">Allow</span><code>67/udp</code><span>DHCP</span></li>
+          <li><span class="chip chip--ok">Allow</span><code>80/tcp</code><span>HTTP, redirect only</span></li>
+          <li><span class="chip chip--ok">Allow</span><code>443/tcp</code><span>HTTPS</span></li>
+          <li><span class="chip chip--limit">Office only</span><code>one TCP port</code><span>reachable only from the office /24</span></li>
+          <li><span class="chip chip--no">Deny</span><code>everything else</code><span>dropped</span></li>
+        </ul>
+      </div>
+
+      <h3 class="fig__title">The fault: DHCP wouldn't start</h3>
+      <ol class="debug">
+        <li><span class="debug__tag">Symptom</span><p><code>service isc-dhcp-server start</code> failed.</p></li>
+        <li><span class="debug__tag">Ruled out</span><p><code>dhcpd -t</code> passed, so the config itself was valid.</p></li>
+        <li><span class="debug__tag">Checked</span><p><code>ip -br a</code> showed the server only has <code>eth0</code>.</p></li>
+        <li><span class="debug__tag">Cause</span><p><code>/etc/default/isc-dhcp-server</code> told it to listen on <code>ens18</code>, which doesn't exist.</p></li>
+        <li><span class="debug__tag debug__tag--fix">Fix</span><p>Changed that one line to <code>eth0</code>. The service status then showed dhcpd running.</p></li>
+      </ol>
+    </section>
+
+    <!-- Case 2 -->
+    <section id="takeover" class="block wrap case">
+      <p class="meta case__kicker">Assignment 1 · Graded</p>
+      <h2 class="block__title">Taking over an undocumented server</h2>
+      <p class="case__lede">
+        I was handed a running Debian 12 server with no handover, a written spec and one hidden fault.
+        The evidence report showed every requirement met.
+      </p>
+
+      <h3 class="fig__title">Who can do what</h3>
+      <div class="access">
+        <div class="access__card">
+          <h4>Admin</h4>
+          <p class="access__role">Full sudo</p>
+          <p>Runs the server. Logs in with an SSH key.</p>
+        </div>
+        <div class="access__card">
+          <h4>Operator</h4>
+          <p class="access__role">sudo for two commands only</p>
+          <p><code>service</code> and <code>apt-get update</code>. Nothing else.</p>
+        </div>
+        <div class="access__card">
+          <h4>Service account</h4>
+          <p class="access__role">No login shell</p>
+          <p>Exists only to run the daily backup through cron.</p>
+        </div>
+        <div class="access__ssh">
+          <span class="stack__label">SSH</span>
+          <span>Keys only (ed25519) · password login off · root login off · checked with <code>sshd -T</code></span>
+        </div>
+      </div>
+
+      <h3 class="fig__title">The backup, every day</h3>
+      <ol class="flow flow--five">
+        <li class="flow__node">
+          <span class="flow__step">1</span>
+          <h4>cron starts it</h4>
+          <p>Daily, as the service account.</p>
+        </li>
+        <li class="flow__node">
+          <span class="flow__step">2</span>
+          <h4>rsync copies</h4>
+          <p><code>rsync -a</code> into a folder named by date.</p>
+        </li>
+        <li class="flow__node">
+          <span class="flow__step">3</span>
+          <h4>Timestamp fixed</h4>
+          <p><code>touch</code> the folder, or rsync's old date would make it look expired.</p>
+        </li>
+        <li class="flow__node">
+          <span class="flow__step">4</span>
+          <h4>Result checked</h4>
+          <p>The exit code decides whether clean-up is safe (below).</p>
+        </li>
+        <li class="flow__node">
+          <span class="flow__step">5</span>
+          <h4>Old copies removed</h4>
+          <p>Anything over 14 days old is deleted, then the result is logged.</p>
+        </li>
+      </ol>
+
+      <div class="branch">
+        <div class="branch__item">
+          <span class="chip chip--ok">Exit 0</span>
+          <p>Backup complete. Run the clean-up.</p>
+        </div>
+        <div class="branch__item">
+          <span class="chip chip--limit">Exit 23</span>
+          <p>A few files weren't readable by a non-root account. Log a warning, still clean up.</p>
+        </div>
+        <div class="branch__item">
+          <span class="chip chip--no">Any other</span>
+          <p>Backup failed. Skip the clean-up, so a broken backup never deletes good ones.</p>
+        </div>
+      </div>
+
+      <h3 class="fig__title">The hidden fault: the backup user was banned from cron</h3>
+      <ol class="debug">
+        <li><span class="debug__tag">Symptom</span><p>Installing the crontab failed: "not allowed to use this program".</p></li>
+        <li><span class="debug__tag">Checked</span><p><code>ls -l /etc/cron.allow /etc/cron.deny</code>: no allow file, so the deny file decides.</p></li>
+        <li><span class="debug__tag">Cause</span><p><code>/etc/cron.deny</code> listed the service account, left there before I took over.</p></li>
+        <li><span class="debug__tag debug__tag--fix">Fix</span><p>Backed up the file and deleted only that line with <code>sed -i</code>.</p></li>
+        <li><span class="debug__tag debug__tag--fix">Proof</span><p><code>crontab -l</code> worked, and a test job ran every minute for three minutes.</p></li>
+      </ol>
+    </section>
+
+    <!-- Case 3 -->
+    <section id="lockdown" class="block wrap case">
+      <p class="meta case__kicker">Lab · Firewall &amp; hardening</p>
+      <h2 class="block__title">Locking down a web server</h2>
+      <p class="case__lede">
+        I installed what the server needed first, then shut every door, incoming and outgoing,
+        and reopened only the ones I could justify.
+      </p>
+
+      <div class="lanes">
+        <div class="lane">
+          <h4>Incoming</h4>
+          <p class="lane__default">Default: deny</p>
+          <ul class="fw__rules">
+            <li><span class="chip chip--ok">Allow</span><code>80/tcp</code><span>Web</span></li>
+            <li><span class="chip chip--ok">Allow</span><code>443/tcp</code><span>Web over TLS</span></li>
+            <li><span class="chip chip--limit">Rate-limited</span><code>22/tcp</code><span>SSH, against brute force</span></li>
+          </ul>
+        </div>
+        <div class="lane__server">
+          <span class="lane__box">Debian 12<br /><strong>Apache</strong></span>
+        </div>
+        <div class="lane">
+          <h4>Outgoing</h4>
+          <p class="lane__default">Default: deny</p>
+          <ul class="fw__rules">
+            <li><span class="chip chip--ok">Allow</span><code>53</code><span>DNS lookups</span></li>
+            <li><span class="chip chip--ok">Allow</span><code>80, 443</code><span>so apt can still fetch updates</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="note">
+        Checked with <code>ufw status verbose</code> and an <code>audit.sh</code> script I wrote. The script saves the
+        firewall status, the listening services (<code>ss -tlnp</code>) and the user accounts to a timestamped file.
+        Only Apache on port 80 was listening to the outside.
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="meta">© <span id="year"></span> Shaheer Mirza · <a href="index.html">Back to portfolio</a></p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
