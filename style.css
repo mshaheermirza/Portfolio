@@ -18,7 +18,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -65,7 +65,6 @@ a:focus-visible {
 
 .meta,
 .tags,
-.num,
 dt,
 .edu__label {
   font-family: var(--mono);
@@ -94,6 +93,7 @@ dt,
 
 .top__name {
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -158,9 +158,6 @@ dt,
 }
 
 .block__title {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
   padding-bottom: 1rem;
   margin-bottom: 2.5rem;
   border-bottom: 1px solid var(--ink);
@@ -222,11 +219,6 @@ h3 {
   font-size: 0.9375rem;
 }
 
-.links a::after {
-  content: " ↗";
-  color: var(--ink-3);
-}
-
 /* Education */
 
 .edu {
@@ -253,13 +245,7 @@ h3 {
 
 /* Contact */
 
-.contact__lede {
-  color: var(--ink-2);
-}
 
-.contact {
-  margin-top: 1.5rem;
-}
 
 .contact li {
   display: grid;
@@ -322,11 +308,17 @@ h3 {
 }
 
 @media (max-width: 480px) {
-  .top__name {
-    display: none;
+  .top__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    gap: 0.25rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
   }
 
-  .top__inner {
-    justify-content: flex-start;
+  .top__nav {
+    gap: 0.75rem;
+    font-size: 0.75rem;
   }
 }
