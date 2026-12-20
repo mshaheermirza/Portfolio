@@ -66,8 +66,13 @@
         </article>
         <article class="focus__item">
           <h3>Infrastructure</h3>
-          <p>Installing and configuring servers, managing users and services, setting up firewalls, and watching inbound and outbound traffic.</p>
-          <p class="tags">Linux · Windows Server · Firewalls · Networking</p>
+          <p>Running Debian servers from the command line: users and sudo, key-only SSH, DNS and DHCP, Apache with HTTPS, UFW firewall rules for incoming and outgoing traffic, and scheduled backups.</p>
+          <p class="tags">Debian · Bash · Docker · BIND9 · Apache · UFW · OpenSSH</p>
+        </article>
+        <article class="focus__item">
+          <h3>Networking</h3>
+          <p>Designing and troubleshooting networks: splitting them into VLANs, routing between them, and capturing and reading traffic with Wireshark.</p>
+          <p class="tags">VLANs · Inter-VLAN routing · Wireshark</p>
         </article>
         <article class="focus__item">
           <h3>Data analysis &amp; machine learning</h3>
@@ -99,6 +104,43 @@
               <a href="https://dz-dashboard-zeta.vercel.app/dashboard" target="_blank" rel="noopener">Dashboard</a>
               <a href="https://github.com/mshaheermirza" target="_blank" rel="noopener">GitHub</a>
             </p>
+          </div>
+        </li>
+
+        <li class="work__row">
+          <div class="work__head">
+            <h3>Bringing a small company online</h3>
+            <p class="meta">Server &amp; System Management · UCLL</p>
+          </div>
+          <div class="work__body">
+            <p>
+              DNS, DHCP and an HTTPS website for a fictional company, on its own Debian 12 server.
+              I set up BIND9 forward and reverse zones, an ISC DHCP scope for the office /24, and
+              Apache serving two hostnames over HTTPS with a self-signed certificate and a 301 redirect
+              from HTTP. A UFW firewall denies all incoming traffic except DNS, DHCP and web traffic,
+              plus one port that only the office subnet can reach. The DHCP server refused to start
+              because its config named a network interface that didn't exist, so I found it and fixed it.
+              Every external test in the final evidence report passed.
+            </p>
+            <p class="tags">Debian 12 · BIND9 · ISC DHCP · Apache · OpenSSL · UFW · Docker</p>
+          </div>
+        </li>
+
+        <li class="work__row">
+          <div class="work__head">
+            <h3>Taking over an undocumented server</h3>
+            <p class="meta">Server &amp; System Management · UCLL</p>
+          </div>
+          <div class="work__body">
+            <p>
+              I was handed a running Debian 12 server with no handover, a written spec and one hidden fault.
+              I created admin, operator and service accounts, limited the operator's sudo rights to two
+              commands, made SSH key-only with root login disabled, and set up the locale, timezone and
+              NTP with chrony. I also wrote a Bash backup script using rsync, with dated folders, logging and
+              14-day retention, which cron runs daily as the service account. The hidden fault was that
+              account sitting in <code>/etc/cron.deny</code>. I traced it from the crontab error and removed that one line.
+            </p>
+            <p class="tags">Debian 12 · Bash · OpenSSH · sudo · chrony · rsync · cron</p>
           </div>
         </li>
 
@@ -145,7 +187,7 @@
           <p class="edu__label">Relevant courses</p>
           <ul class="courses">
             <li>Server &amp; System Management</li>
-            <li>Server &amp; Computer Systems</li>
+            <li>Computer Systems</li>
             <li>Computer Networks</li>
             <li>Programming Foundations</li>
             <li>Database Development</li>
