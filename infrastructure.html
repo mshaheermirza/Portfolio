@@ -7,7 +7,7 @@
   <meta name="description" content="Linux server administration by Shaheer Mirza: DNS, DHCP, HTTPS, firewalls, access control and backups on Debian 12, from the Server & System Management course at UCLL." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -27,8 +27,9 @@
 
   <main>
     <section class="intro wrap">
+      <p class="prompt"><span>shaheer@leuven</span>:~$ cat infrastructure.md</p>
       <p class="meta">Server &amp; System Management · UCLL</p>
-      <h1>Infrastructure work,<br /><span class="h1__accent">step by step.</span></h1>
+      <h1>Infrastructure work,<br /><span class="h1__accent">step by step.</span><span class="cursor" aria-hidden="true"></span></h1>
       <p class="intro__lede">
         Two graded assignments and one lab, each on a Debian 12 server running in Docker and set up
         by hand from the command line. These diagrams show what I built, how the traffic moves
@@ -47,15 +48,15 @@
 
       <h3 class="fig__title">What runs where</h3>
       <div class="stack">
-        <div class="stack__layer glass">
+        <div class="stack__layer">
           <span class="stack__label">Host</span>
           <span>macOS laptop · Docker Desktop · Docker Compose</span>
         </div>
-        <div class="stack__layer glass">
+        <div class="stack__layer">
           <span class="stack__label">Network</span>
           <span>Its own Docker network: a private <strong>/24 office subnet</strong> with a fixed server address</span>
         </div>
-        <div class="stack__layer stack__layer--server glass">
+        <div class="stack__layer stack__layer--server">
           <span class="stack__label">Server</span>
           <div class="stack__server">
             <span class="stack__os">Debian 12 · capped at 0.75 CPU / 256 MiB</span>
@@ -71,25 +72,25 @@
 
       <h3 class="fig__title">How an office laptop reaches the website</h3>
       <ol class="flow">
-        <li class="flow__node glass">
+        <li class="flow__node">
           <span class="flow__step">1</span>
           <h4>Gets an address</h4>
           <p>ISC DHCP leases an address in the office /24, and hands out the domain name and the DNS server.</p>
           <span class="chip">UDP 67</span>
         </li>
-        <li class="flow__node glass">
+        <li class="flow__node">
           <span class="flow__step">2</span>
           <h4>Looks up the name</h4>
           <p>BIND9 answers authoritatively: an A record for the site, a CNAME for its second name, PTR for reverse lookups.</p>
           <span class="chip">TCP/UDP 53</span>
         </li>
-        <li class="flow__node glass">
+        <li class="flow__node">
           <span class="flow__step">3</span>
           <h4>Asks over HTTP</h4>
           <p>Apache's port 80 virtual host only answers with a permanent redirect to HTTPS.</p>
           <span class="chip">TCP 80 · 301</span>
         </li>
-        <li class="flow__node glass">
+        <li class="flow__node">
           <span class="flow__step">4</span>
           <h4>Gets the page over HTTPS</h4>
           <p>mod_ssl serves both hostnames with one self-signed certificate that lists both names.</p>
@@ -98,7 +99,7 @@
       </ol>
 
       <h3 class="fig__title">The firewall</h3>
-      <div class="fw glass">
+      <div class="fw">
         <div class="fw__policy">
           <span class="stack__label">Default</span>
           <strong>Deny all incoming</strong>
@@ -134,22 +135,22 @@
 
       <h3 class="fig__title">Who can do what</h3>
       <div class="access">
-        <div class="access__card glass">
+        <div class="access__card">
           <h4>Admin</h4>
           <p class="access__role">Full sudo</p>
           <p>Runs the server. Logs in with an SSH key.</p>
         </div>
-        <div class="access__card glass">
+        <div class="access__card">
           <h4>Operator</h4>
           <p class="access__role">sudo for two commands only</p>
           <p><code>service</code> and <code>apt-get update</code>. Nothing else.</p>
         </div>
-        <div class="access__card glass">
+        <div class="access__card">
           <h4>Service account</h4>
           <p class="access__role">No login shell</p>
           <p>Exists only to run the daily backup through cron.</p>
         </div>
-        <div class="access__ssh glass">
+        <div class="access__ssh">
           <span class="stack__label">SSH</span>
           <span>Keys only (ed25519) · password login off · root login off · checked with <code>sshd -T</code></span>
         </div>
@@ -157,27 +158,27 @@
 
       <h3 class="fig__title">The backup, every day</h3>
       <ol class="flow flow--five">
-        <li class="flow__node glass">
+        <li class="flow__node">
           <span class="flow__step">1</span>
           <h4>cron starts it</h4>
           <p>Daily, as the service account.</p>
         </li>
-        <li class="flow__node glass">
+        <li class="flow__node">
           <span class="flow__step">2</span>
           <h4>rsync copies</h4>
           <p><code>rsync -a</code> into a folder named by date.</p>
         </li>
-        <li class="flow__node glass">
+        <li class="flow__node">
           <span class="flow__step">3</span>
           <h4>Timestamp fixed</h4>
           <p><code>touch</code> the folder, or rsync's old date would make it look expired.</p>
         </li>
-        <li class="flow__node glass">
+        <li class="flow__node">
           <span class="flow__step">4</span>
           <h4>Result checked</h4>
           <p>The exit code decides whether clean-up is safe (below).</p>
         </li>
-        <li class="flow__node glass">
+        <li class="flow__node">
           <span class="flow__step">5</span>
           <h4>Old copies removed</h4>
           <p>Anything over 14 days old is deleted, then the result is logged.</p>
@@ -185,15 +186,15 @@
       </ol>
 
       <div class="branch">
-        <div class="branch__item glass">
+        <div class="branch__item">
           <span class="chip chip--ok">Exit 0</span>
           <p>Backup complete. Run the clean-up.</p>
         </div>
-        <div class="branch__item glass">
+        <div class="branch__item">
           <span class="chip chip--limit">Exit 23</span>
           <p>A few files weren't readable by a non-root account. Log a warning, still clean up.</p>
         </div>
-        <div class="branch__item glass">
+        <div class="branch__item">
           <span class="chip chip--no">Any other</span>
           <p>Backup failed. Skip the clean-up, so a broken backup never deletes good ones.</p>
         </div>
@@ -219,7 +220,7 @@
       </p>
 
       <div class="lanes">
-        <div class="lane glass">
+        <div class="lane">
           <h4>Incoming</h4>
           <p class="lane__default">Default: deny</p>
           <ul class="fw__rules">
@@ -231,7 +232,7 @@
         <div class="lane__server">
           <span class="lane__box">Debian 12<br /><strong>Apache</strong></span>
         </div>
-        <div class="lane glass">
+        <div class="lane">
           <h4>Outgoing</h4>
           <p class="lane__default">Default: deny</p>
           <ul class="fw__rules">
