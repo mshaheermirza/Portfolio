@@ -3,270 +3,166 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shaheer Mirza | Web Developer</title>
+  <title>Shaheer Mirza: Applied Computer Science, UCLL</title>
+  <meta name="description" content="Shaheer Mirza, Applied Computer Science student at UCLL in Leuven. Networks and system administration, Java and Spring Boot backends, web front ends and data analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-  rel="stylesheet"
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-  rel="stylesheet"
-  />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
-  rel="stylesheet"
-  />
-
-
-
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav">
-      <div class="nav__logo">Shaheer Mirza</div>
-      <button class="nav__toggle" aria-label="Toggle navigation">
-        ☰
-      </button>
-      <ul class="nav__links">
-        <li><a href="#hero">Home</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+  <header class="top">
+    <div class="wrap top__inner">
+      <a href="#" class="top__name">Shaheer Mirza</a>
+      <nav aria-label="Sections">
+        <ul class="top__nav">
+          <li><a href="#focus">Focus</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <!-- Hero -->
-    <section id="hero" class="hero">
-      <div class="hero__content">
-        <div class="hero__main">
-          <p class="hero__tag">Full-Stack Developer & Automation Engineer</p>
-          <h1>Websites built with intent. Not a page builder in sight.</h1>
-          <p class="hero__text">
-            Hand-coded from scratch. Built around your business. No templates, no bloat — just a site that means something.
-          </p>
-          <div class="hero__actions">
-            <a href="#projects" class="btn">View selected work</a>
-            <a href="#contact" class="btn btn--outline">Discuss a project</a>
-          </div>
+    <section class="intro wrap">
+      <p class="meta">Leuven, Belgium · Applied Computer Science at UCLL</p>
+      <h1>Full-stack websites,<br />built all the way down to the server.</h1>
+      <p class="intro__lede">
+        I design and build websites end to end: the front end people use, the API and database
+        behind it, and the server it runs on. I study Applied Computer Science at UCLL, where I also
+        learn to manage servers, firewalls and network traffic, so I'm just as open to infrastructure roles.
+      </p>
+      <dl class="status">
+        <div>
+          <dt>Looking for</dt>
+          <dd>Web projects, plus internships and junior roles in full-stack development or infrastructure</dd>
         </div>
+        <div>
+          <dt>Contact</dt>
+          <dd><a href="mailto:shaheermirza23@gmail.com">shaheermirza23@gmail.com</a></dd>
+        </div>
+      </dl>
+    </section>
 
-        <div class="hero__meta">
-          <div class="hero-pill">
-            <span class="hero-pill__label">Based in</span>
-            <span class="hero-pill__value">Leuven, Belgium</span>
+    <section id="focus" class="block wrap">
+      <h2 class="block__title"><span class="num">01</span>Focus</h2>
+      <div class="focus">
+        <article class="focus__item">
+          <h3>Frontend</h3>
+          <p>Hand-written HTML, CSS and JavaScript, plus React and Next.js for dashboards and apps.</p>
+          <p class="tags">HTML · CSS · JavaScript · React · Next.js</p>
+        </article>
+        <article class="focus__item">
+          <h3>Backend</h3>
+          <p>REST APIs in Java with Spring Boot, relational database design and SQL. I've also shipped Node.js/Express services with Docker.</p>
+          <p class="tags">Java · Spring Boot · SQL · Node.js · Docker</p>
+        </article>
+        <article class="focus__item">
+          <h3>Infrastructure</h3>
+          <p>Installing and configuring servers, managing users and services, setting up firewalls, and watching inbound and outbound traffic.</p>
+          <p class="tags">Linux · Windows Server · Firewalls · Networking</p>
+        </article>
+        <article class="focus__item">
+          <h3>Data</h3>
+          <p>Cleaning and exploring data with pandas, making charts, and training basic machine-learning models.</p>
+          <p class="tags">Python · pandas · Visualisation · ML</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" class="block wrap">
+      <h2 class="block__title"><span class="num">02</span>Selected work</h2>
+
+      <ol class="work">
+        <li class="work__row">
+          <div class="work__head">
+            <h3>Designers Zone</h3>
+            <p class="meta">Client project · Frontend, API, automation</p>
           </div>
-          <div class="hero-pill">
-            <span class="hero-pill__label">Focus</span>
-            <span class="hero-pill__value">Landing pages, one‑page sites</span>
+          <div class="work__body">
+            <p>
+              Full web presence for a printing and trading company in Lahore. A multilingual site
+              (EN/NL/FR/ES), an Express API that stores contact submissions in Supabase (PostgreSQL),
+              and an automation pipeline that syncs submissions to Google Sheets, sends notifications
+              and auto-replies through Resend, and feeds a private admin dashboard.
+            </p>
+            <p class="tags">HTML/CSS/JS · Node.js · Express · Supabase · Docker · Next.js · Render · Vercel</p>
+            <p class="links">
+              <a href="https://designers-zone.world" target="_blank" rel="noopener">Live site</a>
+              <a href="https://dz-dashboard-zeta.vercel.app/dashboard" target="_blank" rel="noopener">Dashboard</a>
+              <a href="https://github.com/mshaheermirza" target="_blank" rel="noopener">GitHub</a>
+            </p>
           </div>
-          <div class="hero-pill hero-pill--accent">
-            <span class="hero-pill__label">Available for</span>
-            <span class="hero-pill__value">Fiverr projects & collaborations</span>
+        </li>
+
+        <li class="work__row">
+          <div class="work__head">
+            <h3>Café site</h3>
+            <p class="meta">Practice project · Frontend</p>
           </div>
+          <div class="work__body">
+            <p>A three-page site for a neighbourhood café: home, menu and a visit page with opening hours and directions.</p>
+            <p class="tags">HTML · CSS · JavaScript</p>
+            <p class="links">
+              <a href="https://mshaheermirza.github.io/cafe-site/" target="_blank" rel="noopener">Live</a>
+              <a href="https://github.com/mshaheermirza/cafe-site" target="_blank" rel="noopener">Code</a>
+            </p>
+          </div>
+        </li>
+
+        <li class="work__row">
+          <div class="work__head">
+            <h3>Product landing page</h3>
+            <p class="meta">Practice project · Frontend</p>
+          </div>
+          <div class="work__body">
+            <p>A responsive landing page for a web app with feature highlights, pricing tiers and an FAQ.</p>
+            <p class="tags">HTML · CSS · JavaScript</p>
+            <p class="links">
+              <a href="https://mshaheermirza.github.io/saas-site/index.html" target="_blank" rel="noopener">Live</a>
+              <a href="https://github.com/mshaheermirza/saas-site" target="_blank" rel="noopener">Code</a>
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="education" class="block wrap">
+      <h2 class="block__title"><span class="num">03</span>Education</h2>
+      <div class="edu">
+        <div class="edu__head">
+          <h3>Bachelor in Applied Computer Science</h3>
+          <p class="meta">UCLL · Leuven</p>
+        </div>
+        <div>
+          <p class="edu__label">Relevant courses</p>
+          <ul class="courses">
+            <li>Server &amp; System Management</li>
+            <li>Programming Foundations</li>
+            <li>Database Development</li>
+            <li>Cybersecurity Foundations</li>
+            <li>Data Analytics &amp; Machine Learning</li>
+            <li>Backend Development: Java, Spring Boot</li>
+            <li>Frontend Development: HTML, CSS, JavaScript</li>
+          </ul>
         </div>
       </div>
     </section>
 
-
-    <!-- Projects -->
-    <section id="projects" class="section section--alt">
-      <div class="section__inner">
-        <h2>Projects</h2>
-        <p class="section__subtitle">
-  Here are example websites similar to what I can build for your business.
-</p>
-
-<article class="project-card">
-  <h3>Designers Zone — Frontend</h3>
-  <p>
-    Multi-language business website for a Lahore-based printing & trading company.
-    Multilingual support (EN/NL/FR/ES), responsive layout, and a custom contact form.
-  </p>
-  <p class="project-card__stack">HTML • CSS • JavaScript • i18n • Responsive</p>
-  <div class="project-card__links">
-    <a href="https://designers-zone.world" target="_blank">Live site</a>
-  </div>
-</article>
-
-<article class="project-card">
-  <h3>Designers Zone — Backend API</h3>
-  <p>
-    Node.js/Express REST API that handles contact form submissions and stores
-    data in Supabase (PostgreSQL). Containerized with Docker, deployed on Render.
-  </p>
-  <p class="project-card__stack">Node.js • Express • Supabase • Docker • Render</p>
-  <div class="project-card__links">
-    <a href="https://github.com/mshaheermirza" target="_blank">Code</a>
-  </div>
-</article>
-
-<article class="project-card">
-  <h3>Designers Zone — Automation System</h3>
-  <p>
-    Full contact automation pipeline — submissions sync to Google Sheets in real time,
-    trigger email notifications via Resend, and send auto-replies to clients.
-    Includes a private admin dashboard deployed on Vercel.
-  </p>
-  <p class="project-card__stack">Next.js • Google Sheets API • Resend • Vercel • Supabase</p>
-  <div class="project-card__links">
-    <a href="https://dz-dashboard-zeta.vercel.app/dashboard" target="_blank">Live dashboard</a>
-  </div>
-</article>
-
-<article class="project-card">
-  <h3>Café Website</h3>
-  <p>
-    Three‑page site for a neighbourhood café with a clean home page,
-    focused menu, and visit page.
-  </p>
-  <p class="project-card__stack">HTML • CSS • JavaScript</p>
-  <div class="project-card__links">
-    <a href="https://mshaheermirza.github.io/cafe-site/" target="_blank">Live demo</a>
-    <a href="https://github.com/mshaheermirza/cafe-site" target="_blank">Code</a>
-  </div>
-</article>
-
-<article class="project-card">
-  <h3>Personal Portfolio</h3>
-  <p>
-    Simple portfolio site for a freelancer to showcase services, projects,
-    and a clear contact section for new clients.
-  </p>
-  <p class="project-card__stack">HTML • CSS • JavaScript</p>
-  <div class="project-card__links">
-    <a href="#" target="_blank">Live demo</a>
-    <a href="#" target="_blank">Code</a>
-  </div>
-</article>
-
-<article class="project-card">
-  <h3>SaaS/Product Landing Page</h3>
-  <p>
-    Landing page for a web app with feature highlights, pricing plans,
-    FAQ and call-to-action buttons to sign up.
-  </p>
-  <p class="project-card__stack">HTML • CSS • JavaScript • Responsive</p>
-  <div class="project-card__links">
-    <a href="https://mshaheermirza.github.io/saas-site/index.html" target="_blank">Live demo</a>
-    <a href="https://github.com/mshaheermirza/saas-site" target="_blank">Code</a>
-  </div>
-</article>
-
-        
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills / Services -->
-    <section id="skills" class="section">
-      <div class="section__inner">
-        <h2>Skills & Services</h2>
-        <p class="section__subtitle">
-          I design and code custom landing pages and one-page websites using HTML, CSS and JavaScript.
-        </p>
-
-        <div class="skills">
-          <div class="skills__group">
-            <h3>Technical skills</h3>
-            <ul>
-              <li>HTML5 & semantic, SEO‑friendly structure</li>
-              <li>Modern CSS (Flexbox, Grid, responsive layouts)</li>
-              <li>JavaScript for menus, animations, and forms</li>
-              <li>Node.js & Express REST APIs</li>
-              <li>Supabase (PostgreSQL) & database design</li>
-              <li>Next.js & React</li>
-              <li>API integrations (Google Sheets, Resend, Supabase)</li>
-              <li>JDocker, Vercel & Render deployment</li>
-            </ul>
-          </div>
-          <div class="skills__group">
-            <h3>What I can build for you</h3>
-            <ul>
-              <li>Business landing pages (cafés, salons, services, etc.)</li>
-              <li>Personal portfolio websites</li>
-              <li>Simple product / SaaS landing pages</li>
-              <li>Multi‑section one‑page sites for small businesses</li>
-              <li>Contact form automation with email + Google Sheets</li>
-              <li>Admin dashboards for managing client submissions</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="section section--alt">
-      <div class="section__inner">
-        <h2>About me</h2>
-        <p>
-          I'm a full-stack developer and CS student based in Leuven, Belgium. I build
-          hand-coded websites, REST APIs, and automation systems for small businesses
-          and personal brands.
-        </p>
-        <p>
-          Most websites look the same because they're built the same way. I write every
-          line from scratch so your site actually feels like your business — fast, clean,
-          and yours alone.
-        </p>
-        <p>
-          Beyond frontend, I build backends with Node.js and Supabase, automate workflows
-          with Google Sheets and email APIs, and deploy everything on modern platforms
-          like Vercel and Render.
-        </p>
-
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="section">
-      <div class="section__inner">
-        <h2>Contact</h2>
-        <p class="section__subtitle">
-  Tell me about your business and what kind of website you need, and I’ll reply with ideas and a quote.
-        </p>
-
-
-
-
-        <div class="contact">
-          <div class="contact__info">
-            <p>Email: <a href="mailto:shaheermirza23@gmail.com">shaheermirza23@gmail.com</a></p>
-          </div>
-
-          <form class="contact__form">
-            <div class="form__row">
-              <label for="name">Name</label>
-              <input id="name" type="text" placeholder="Your name" />
-            </div>
-            <div class="form__row">
-              <label for="email">Email</label>
-              <input id="email" type="email" placeholder="your@email.com" />
-            </div>
-            <div class="form__row">
-              <label for="message">Message</label>
-              <textarea id="message" rows="4" placeholder="Tell me about your project"></textarea>
-            </div>
-            <button type="submit" class="btn">Send message</button>
-          </form>
-        </div>
-      </div>
+    <section id="contact" class="block wrap">
+      <h2 class="block__title"><span class="num">04</span>Contact</h2>
+      <p class="contact__lede">The fastest way to reach me is by email. I usually reply within a day.</p>
+      <ul class="contact">
+        <li><span class="meta">Email</span><a href="mailto:shaheermirza23@gmail.com">shaheermirza23@gmail.com</a></li>
+        <li><span class="meta">GitHub</span><a href="https://github.com/mshaheermirza" target="_blank" rel="noopener">github.com/mshaheermirza</a></li>
+      </ul>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>© <span id="year"></span> Shaheer Mirza. All rights reserved.</p>
+  <footer class="wrap foot">
+    <p class="meta">© <span id="year"></span> Shaheer Mirza</p>
   </footer>
 
   <script src="main.js"></script>
