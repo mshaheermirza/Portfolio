@@ -7,12 +7,12 @@
   <meta name="description" content="Shaheer Mirza, Applied Computer Science student at UCLL in Leuven. Networks and system administration, Java and Spring Boot backends, web front ends and data analysis." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="top">
-    <div class="wrap top__inner">
+    <div class="top__inner glass">
       <a href="#" class="top__name">Shaheer Mirza</a>
       <nav aria-label="Sections">
         <ul class="top__nav">
@@ -28,13 +28,13 @@
   <main>
     <section class="intro wrap">
       <p class="meta">Leuven, Belgium · Applied Computer Science at UCLL</p>
-      <h1>Full-stack websites,<br />built all the way down to the server.</h1>
+      <h1>Full-stack websites,<br /><span class="h1__accent">built all the way down to the server.</span></h1>
       <p class="intro__lede">
         I design and build websites end to end: the front end people use, the API and database
         behind it, and the server it runs on. I study Applied Computer Science at UCLL, where I also
         learn to manage servers, firewalls and network traffic, so I'm just as open to infrastructure roles.
       </p>
-      <dl class="status">
+      <dl class="status glass">
         <div>
           <dt>Looking for</dt>
           <dd>Web projects, plus internships and junior roles in full-stack development or infrastructure</dd>
@@ -49,32 +49,32 @@
     <section id="skills" class="block wrap">
       <h2 class="block__title">Skills</h2>
       <div class="focus">
-        <article class="focus__item">
+        <article class="focus__item glass">
           <h3>Frontend</h3>
           <p>Hand-written HTML, CSS and JavaScript, plus React and Next.js for dashboards and apps.</p>
           <p class="tags">HTML · CSS · JavaScript · React · Next.js</p>
         </article>
-        <article class="focus__item">
+        <article class="focus__item glass">
           <h3>Backend</h3>
           <p>REST APIs in Java with Spring Boot. I've also shipped Node.js/Express services with Docker.</p>
           <p class="tags">Java · Spring Boot · REST · Node.js · Docker</p>
         </article>
-        <article class="focus__item">
+        <article class="focus__item glass">
           <h3>Database development</h3>
           <p>Designing relational schemas and writing SQL, from tables and keys to queries that join and aggregate.</p>
           <p class="tags">SQL · PostgreSQL · Data modelling · Supabase</p>
         </article>
-        <article class="focus__item">
+        <article class="focus__item glass">
           <h3>Infrastructure</h3>
           <p>Running Debian servers from the command line: users and sudo, key-only SSH, DNS and DHCP, Apache with HTTPS, UFW firewall rules for incoming and outgoing traffic, and scheduled backups.</p>
           <p class="tags">Debian · Bash · Docker · BIND9 · Apache · UFW · OpenSSH</p>
         </article>
-        <article class="focus__item">
+        <article class="focus__item glass">
           <h3>Networking</h3>
           <p>Designing and troubleshooting networks: splitting them into VLANs, routing between them, and capturing and reading traffic with Wireshark.</p>
           <p class="tags">VLANs · Inter-VLAN routing · Wireshark</p>
         </article>
-        <article class="focus__item">
+        <article class="focus__item glass">
           <h3>Data analysis &amp; machine learning</h3>
           <p>Cleaning and exploring data with pandas, turning it into charts, and training and evaluating basic machine-learning models.</p>
           <p class="tags">Python · pandas · Visualisation · ML</p>
@@ -86,7 +86,7 @@
       <h2 class="block__title">Projects</h2>
 
       <ol class="work">
-        <li class="work__row">
+        <li class="work__row glass">
           <div class="work__head">
             <h3>Designers Zone</h3>
             <p class="meta">Client project · Frontend, API, automation</p>
@@ -107,7 +107,7 @@
           </div>
         </li>
 
-        <li class="work__row">
+        <li class="work__row glass">
           <div class="work__head">
             <h3>Bringing a small company online</h3>
             <p class="meta">Server &amp; System Management · UCLL</p>
@@ -126,7 +126,7 @@
           </div>
         </li>
 
-        <li class="work__row">
+        <li class="work__row glass">
           <div class="work__head">
             <h3>Taking over an undocumented server</h3>
             <p class="meta">Server &amp; System Management · UCLL</p>
@@ -144,7 +144,7 @@
           </div>
         </li>
 
-        <li class="work__row">
+        <li class="work__row glass">
           <div class="work__head">
             <h3>Café site</h3>
             <p class="meta">Practice project · Frontend</p>
@@ -159,7 +159,7 @@
           </div>
         </li>
 
-        <li class="work__row">
+        <li class="work__row glass">
           <div class="work__head">
             <h3>Product landing page</h3>
             <p class="meta">Practice project · Frontend</p>
@@ -178,7 +178,7 @@
 
     <section id="education" class="block wrap">
       <h2 class="block__title">Education</h2>
-      <div class="edu">
+      <div class="edu glass">
         <div class="edu__head">
           <h3>Bachelor in Applied Computer Science</h3>
           <p class="meta">UCLL · Leuven</p>
@@ -200,12 +200,14 @@
       </div>
     </section>
 
-    <section id="contact" class="block wrap">
+    <section id="contact" class="block contact-band">
+      <div class="wrap">
       <h2 class="block__title">Contact</h2>
-            <ul class="contact">
+      <ul class="contact glass">
         <li><span class="meta">Email</span><a href="mailto:shaheermirza23@gmail.com">shaheermirza23@gmail.com</a></li>
         <li><span class="meta">GitHub</span><a href="https://github.com/mshaheermirza" target="_blank" rel="noopener">github.com/mshaheermirza</a></li>
       </ul>
+      </div>
     </section>
   </main>
 
