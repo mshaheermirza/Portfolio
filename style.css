@@ -504,3 +504,437 @@ h3 {
     display: none;
   }
 }
+
+/* ---------- Infrastructure page ---------- */
+
+.case {
+  border-top: 1px solid rgba(29, 27, 24, 0.1);
+}
+
+.case__kicker {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--olive);
+}
+
+.case .block__title {
+  margin-bottom: 1rem;
+}
+
+.case__lede {
+  max-width: 40em;
+  font-size: 1.125rem;
+  color: var(--ink-2);
+}
+
+.fig__title {
+  margin: 3rem 0 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(107, 122, 42, 0.12);
+  color: var(--olive-deep);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.chip--ok { background: rgba(107, 122, 42, 0.16); color: var(--olive-deep); }
+.chip--limit { background: rgba(240, 163, 94, 0.25); color: #7a4512; }
+.chip--no { background: rgba(29, 27, 24, 0.08); color: var(--ink-2); }
+
+.stack__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+/* Layer stack */
+
+.stack {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.stack__layer {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 18px;
+}
+
+.stack__layer:nth-child(2) { margin: 0 1.5rem; }
+.stack__layer--server { margin: 0 3rem; }
+
+.stack__os {
+  display: block;
+  font-weight: 500;
+}
+
+.stack__svc {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.stack__svc li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.stack__svc strong {
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+/* Step flow */
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  counter-reset: none;
+}
+
+.flow--five {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.75rem;
+}
+
+.flow__node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border-radius: 22px;
+}
+
+.flow__node p {
+  flex: 1;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.flow__node .chip {
+  align-self: flex-start;
+}
+
+.flow__step {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--olive);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.flow__node + .flow__node::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 2rem;
+  height: 2px;
+  background: var(--olive);
+  opacity: 0.5;
+}
+
+.flow--five .flow__node + .flow__node::after {
+  width: 1.75rem;
+}
+
+/* Firewall */
+
+.fw {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  gap: 2rem;
+  padding: 1.75rem 2rem;
+}
+
+.fw__policy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-right: 2rem;
+  border-right: 1px solid rgba(29, 27, 24, 0.1);
+}
+
+.fw__policy strong {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.fw__rules li {
+  display: grid;
+  grid-template-columns: 7.5rem 10rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.fw__rules li + li {
+  border-top: 1px solid rgba(29, 27, 24, 0.08);
+}
+
+.fw__rules .chip {
+  justify-self: start;
+}
+
+.fw__rules code {
+  color: var(--ink);
+}
+
+/* Debug trail */
+
+.debug {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-left: 2px solid rgba(107, 122, 42, 0.35);
+}
+
+.debug li {
+  padding: 0.25rem 1.25rem 0.5rem;
+  border-right: 2px solid rgba(107, 122, 42, 0.12);
+}
+
+.debug li:last-child {
+  border-right: 0;
+}
+
+.debug p {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.debug__tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.debug__tag--fix {
+  color: var(--olive);
+}
+
+/* Access model */
+
+.access {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.access__card {
+  padding: 1.5rem;
+  border-radius: 22px;
+}
+
+.access__card p:last-child {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.access__role {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--olive);
+}
+
+.access__ssh {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 18px;
+  font-size: 0.9375rem;
+}
+
+/* Exit-code branch */
+
+.branch {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.branch__item {
+  padding: 1.25rem 1.5rem;
+  border-radius: 18px;
+}
+
+.branch__item p {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+/* In / out lanes */
+
+.lanes {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 9rem 1fr;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.lane {
+  padding: 1.5rem;
+  border-radius: 22px;
+}
+
+.lane .fw__rules li {
+  grid-template-columns: 6.5rem 4.5rem 1fr;
+}
+
+.lane__default {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--olive);
+}
+
+.lane__server {
+  display: grid;
+  place-items: center;
+}
+
+.lane__box {
+  display: grid;
+  place-items: center;
+  width: 9rem;
+  aspect-ratio: 1;
+  border-radius: 28px;
+  background: var(--olive-deep);
+  color: #f6efe9;
+  font-size: 0.875rem;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.lane__box strong {
+  font-size: 1.125rem;
+}
+
+.note {
+  margin-top: 1.5rem;
+  max-width: 44em;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.foot a {
+  color: #f6efe9;
+}
+
+/* Infrastructure page: smaller screens */
+
+@media (max-width: 1000px) {
+  .flow,
+  .flow--five {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flow__node + .flow__node::after {
+    display: none;
+  }
+
+  .debug {
+    grid-template-columns: 1fr;
+    border-left: 2px solid rgba(107, 122, 42, 0.35);
+  }
+
+  .debug li {
+    border-right: 0;
+    padding: 0.5rem 1.25rem;
+  }
+
+  .lanes {
+    grid-template-columns: 1fr;
+  }
+
+  .lane__box {
+    width: auto;
+    aspect-ratio: auto;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .flow,
+  .flow--five,
+  .access,
+  .branch,
+  .fw {
+    grid-template-columns: 1fr;
+  }
+
+  .fw__policy {
+    padding-right: 0;
+    padding-bottom: 1rem;
+    border-right: 0;
+    border-bottom: 1px solid rgba(29, 27, 24, 0.1);
+  }
+
+  .fw__rules li,
+  .lane .fw__rules li {
+    grid-template-columns: auto 1fr;
+  }
+
+  .fw__rules li span:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .stack__layer,
+  .access__ssh {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .stack__layer:nth-child(2),
+  .stack__layer--server {
+    margin: 0;
+  }
+
+  .stack__svc {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
