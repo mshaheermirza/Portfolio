@@ -233,16 +233,22 @@ dt,
 
 .status {
   margin-top: 3rem;
-  max-width: 54rem;
   border-top: 1px solid var(--line-2);
   border-bottom: 1px solid var(--line-2);
 }
 
 .status > div {
   display: grid;
-  grid-template-columns: 10rem 1fr;
-  gap: 1rem;
-  padding: 1rem 0;
+  grid-template-columns: 16rem 1fr;
+  gap: 2rem;
+  align-items: baseline;
+  padding: 1.1rem 0;
+}
+
+.status dt {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text);
 }
 
 .status > div + div {
@@ -255,7 +261,19 @@ dt,
 }
 
 .status dd {
-  font-weight: 500;
+  color: var(--text-2);
+}
+
+.status a,
+.contact a {
+  color: var(--text);
+  border-bottom: 1px dashed var(--accent);
+}
+
+.status a:hover,
+.contact a:hover {
+  color: var(--accent);
+  text-decoration: none;
 }
 
 /* Sections */
@@ -449,37 +467,43 @@ h3 {
 /* Contact */
 
 .contact-band {
-  margin-top: 3rem;
-  padding-top: 5rem;
-  padding-bottom: 4rem;
-  background: var(--bg-3);
+  padding-bottom: 3rem;
+}
+
+.contact {
   border-top: 1px solid var(--line);
 }
 
 .contact li {
   display: grid;
-  grid-template-columns: 7rem 1fr;
+  grid-template-columns: 16rem 1fr;
+  gap: 2rem;
   align-items: baseline;
   padding: 1.1rem 0;
   border-bottom: 1px solid var(--line);
-  font-size: clamp(1.0625rem, 2.4vw, 1.5rem);
-  font-weight: 500;
-  letter-spacing: -0.01em;
 }
 
-.contact a {
+.contact .meta {
+  font-size: 0.9375rem;
+  font-weight: 500;
   color: var(--text);
 }
 
-.contact a:hover {
+.contact .meta::before {
+  content: "→ ";
   color: var(--accent);
+}
+
+.contact a {
+  justify-self: start;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
 }
 
 /* Footer */
 
 .foot {
-  padding: 2rem 0 3rem;
-  background: var(--bg-3);
+  padding: 1.5rem 0 3rem;
 }
 
 .foot .meta {
