@@ -181,8 +181,8 @@ h3 {
 
 .focus {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2.5rem 3rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 2.5rem;
 }
 
 .focus__item p:not(.tags) {
@@ -278,6 +278,12 @@ h3 {
 }
 
 /* Small screens */
+
+@media (max-width: 900px) {
+  .focus {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 
 @media (max-width: 720px) {
   .top__nav {
