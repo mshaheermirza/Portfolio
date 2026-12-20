@@ -105,11 +105,9 @@ dt,
 /* Header: name on the left, glass pill on the right */
 
 .top {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 10;
   padding: 1rem 0;
-  background: linear-gradient(var(--bg) 40%, transparent);
 }
 
 .top__inner {
@@ -137,14 +135,22 @@ dt,
 }
 
 .glass {
-  background: rgba(33, 40, 22, 0.6);
+  background: rgba(30, 37, 19, 0.82);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid var(--line-2);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px -12px rgba(0, 0, 0, 0.6);
 }
 
+.top__inner {
+  min-height: 2.6rem;
+}
+
+/* Only the menu pill follows you down the page; the name scrolls away */
 .top__pill {
+  position: fixed;
+  top: 1rem;
+  right: max(1.5rem, calc((100vw - 70rem) / 2 + 1.5rem));
   padding: 0.3rem;
   border-radius: 999px;
 }
@@ -326,6 +332,31 @@ h3 {
 
 .focus__item .tags {
   margin-top: 0;
+}
+
+.focus__item,
+.work__row {
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.focus__item::after,
+.work__row::after {
+  content: "";
+  position: absolute;
+  left: -1.25rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.25s ease;
+}
+
+.focus__item:hover::after,
+.work__row:hover::after {
+  transform: scaleY(1);
 }
 
 /* Projects: log entries */
@@ -1020,10 +1051,14 @@ h4 {
     padding: 0.35rem 0.5rem;
   }
 
-  .top__inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.6rem;
+  .top {
+    padding-top: 4.25rem;
+  }
+
+  .top__pill {
+    top: 0.75rem;
+    right: auto;
+    left: 1.5rem;
   }
 
   .top__nav li:has(a[href="#education"]) {
