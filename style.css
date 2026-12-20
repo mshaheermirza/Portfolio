@@ -73,6 +73,11 @@ dt,
   color: var(--ink-3);
 }
 
+code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+
 /* Header */
 
 .top {
